@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="KursFinal.BreakfastDetailsPage"
+             Title="Weekly Meal Plan">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="20" Padding="20">
+
+            <!-- День недели #1 -->
+            <Frame BackgroundColor="#fafafa" HasShadow="true" Margin="0,0,0,10">
+                <Grid ColumnDefinitions="*,*" RowDefinitions="Auto, Auto, Auto, Auto, Auto">
+                    <Label Grid.Column="0" Grid.Row="0" FontAttributes="Bold" Text="Monday"/>
+                    <Label Grid.Column="1" Grid.Row="0" FontSize="Small" Text="Calories: 1500 kcal"/>
+
+                    <BoxView Grid.ColumnSpan="2" HeightRequest="1" Color="Gray" Opacity="0.5" Grid.Row="1"/>
+
+                    <Label Grid.Column="0" Grid.Row="2" FontSize="Medium">Breakfast:</Label>
+                    <Label Grid.Column="1" Grid.Row="2" FontSize="Medium" Text="Omelette with vegetables"/>
+
+                    <Label Grid.Column="0" Grid.Row="3" FontSize="Medium">Lunch:</Label>
+                    <Label Grid.Column="1" Grid.Row="3" FontSize="Medium" Text="Chicken salad"/>
+
+                    <Label Grid.Column="0" Grid.Row="4" FontSize="Medium">Dinner:</Label>
+                    <Label Grid.Column="1" Grid.Row="4" FontSize="Medium" Text="Grilled fish"/>
+                </Grid>
+            </Frame>
+
+            <!-- День недели #2 -->
+            <Frame BackgroundColor="#fafafa" HasShadow="true" Margin="0,0,0,10">
+                <Grid ColumnDefinitions="*,*" RowDefinitions="Auto, Auto, Auto, Auto, Auto">
+                    <Label Grid.Column="0" Grid.Row="0" FontAttributes="Bold" Text="Tuesday"/>
+                    <Label Grid.Column="1" Grid.Row="0" FontSize="Small" Text="Calories: 1600 kcal"/>
+
+                    <BoxView Grid.ColumnSpan="2" HeightRequest="1" Color="Gray" Opacity="0.5" Grid.Row="1"/>
+
+                    <Label Grid.Column="0" Grid.Row="2" FontSize="Medium">Breakfast:</Label>
+                    <Label Grid.Column="1" Grid.Row="2" FontSize="Medium" Text="Porridge with fruits"/>
+
+                    <Label Grid.Column="0" Grid.Row="3" FontSize="Medium">Lunch:</Label>
+                    <Label Grid.Column="1" Grid.Row="3" FontSize="Medium" Text="Beef stew"/>
+
+                    <Label Grid.Column="0" Grid.Row="4" FontSize="Medium">Dinner:</Label>
+                    <Label Grid.Column="1" Grid.Row="4" FontSize="Medium" Text="Vegetable soup"/>
+                </Grid>
+            </Frame>
+
+            <!-- Продолжайте добавлять аналогичные блоки для оставшихся пяти дней недели -->
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

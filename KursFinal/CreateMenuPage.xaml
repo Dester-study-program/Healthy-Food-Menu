@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="KursFinal.CreateMenuPage"
+             Title="CreateMenuPage">
+    <ScrollView>
+        <StackLayout Padding="20" Spacing="10">
+        <Label Text="Создание нового меню" FontSize="Large" HorizontalOptions="Center" />
+
+            <!-- Комбо-бокс для выбора меню -->
+            <Label Text="Выберите меню:"/>
+            <Picker x:Name="MenuPicker" SelectedIndex="0" SelectedIndexChanged="MenuPicker_SelectedIndexChanged">
+                <Picker.Items>
+                    <x:String>Вегетарианское меню</x:String>
+                    <x:String>Спортивное меню</x:String>
+                    <x:String>Детское меню</x:String>
+                    <x:String>Диетическое меню</x:String>
+                    <x:String>Классическое меню</x:String>
+                    <x:String>Экзотическое меню</x:String>
+                </Picker.Items>
+            </Picker>
+
+            <!-- Поле для названия меню -->
+        <Entry x:Name="MenuNameEntry" Placeholder="Название меню" />
+
+        <!-- Таблица изображений -->
+        <Grid RowDefinitions="1*,1*" ColumnDefinitions="*,*,*">
+            <!-- Первая строка -->
+                <Border StrokeThickness="2" Stroke="GhostWhite" Grid.Row="0" Grid.Column="0">
+                    <Image  x:Name="MyImage1" Source="C:\Users\Ryzen\Desktop\Курсовая работа\KursFinal2\KursFinal\Photo\macaron.png" Aspect="AspectFit" WidthRequest="120" HeightRequest="120" />
+            </Border>
+                <Border StrokeThickness="2" Stroke="GhostWhite" Grid.Row="0" Grid.Column="1">
+                    <Image x:Name="MyImage2" Source="C:\Users\USER_SQL\source\repos\KursFinal\KursFinal\macaron.png" Aspect="AspectFit" WidthRequest="120" HeightRequest="120" />
+            </Border>
+                <Border StrokeThickness="2" Stroke="GhostWhite" Grid.Row="0" Grid.Column="2">
+                    <Image x:Name="MyImage3" Source="C:\Users\USER_SQL\source\repos\KursFinal\KursFinal\macaron.png" Aspect="AspectFit" WidthRequest="120" HeightRequest="120"/>
+            </Border>
+
+            <!-- Вторая строка -->
+            <Border StrokeThickness="2" Stroke="GhostWhite" Grid.Row="1" Grid.Column="0">
+                    <Image x:Name="MyImage4" Source="C:\Users\USER_SQL\source\repos\KursFinal\KursFinal\macaron.png" Aspect="AspectFit" WidthRequest="120" HeightRequest="120" />
+            </Border>
+                <Border StrokeThickness="2" Stroke="GhostWhite" Grid.Row="1" Grid.Column="1">
+                    <Image x:Name="MyImage5" Source="C:\Users\USER_SQL\source\repos\KursFinal\KursFinal\macaron.png" Aspect="AspectFit" WidthRequest="120" HeightRequest="120" />
+            
+            </Border>
+
+                <Border StrokeThickness="2" Stroke="GhostWhite" Grid.Row="1" Grid.Column="2">
+                    <Image x:Name="MyImage6"  Source="C:\Users\USER_SQL\source\repos\KursFinal\KursFinal\macaron.png" Aspect="AspectFit" WidthRequest="120" HeightRequest="120" />
+            </Border>
+
+             
+            </Grid>
+
+        <!-- Кнопки -->
+        <StackLayout Orientation="Horizontal" HorizontalOptions="Center" Spacing="20">
+            <Button Text="Сохранить" Clicked="OnSaveClicked" />
+            <Button Text="Отмена" Clicked="OnCancelClicked" />
+        </StackLayout>
+    </StackLayout>
+    </ScrollView>
+</ContentPage>

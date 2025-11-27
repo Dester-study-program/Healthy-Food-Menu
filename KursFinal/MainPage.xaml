@@ -1,0 +1,126 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="KursFinal.MainPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    BackgroundColor="{DynamicResource PageBackgroundColor}">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <!-- Светлая тема -->
+            <Color x:Key="PageBackgroundColor">#F4F4F8</Color>
+            <Color x:Key="CardBackgroundColor">#FFFFFF</Color>
+            <Color x:Key="CardTextColor">#333333</Color>
+
+            <!-- Тёмная тема -->
+            <Color x:Key="PageBackgroundColorDark">#121212</Color>
+            <Color x:Key="CardBackgroundColorDark">#2E2E2E</Color>
+            <Color x:Key="CardTextColorDark">#FFFFFF</Color>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="20" Padding="15" HorizontalOptions="Fill" VerticalOptions="Start">
+
+            <!-- Заголовок с кнопкой темы -->
+            <Grid ColumnDefinitions="*,Auto">
+                <Label Text="Меню Здорового Питания"
+                       FontSize="24"
+                       FontAttributes="Bold"
+                       HorizontalOptions="Start"
+                       VerticalOptions="Center"
+                       TextColor="{DynamicResource CardTextColor}" />
+
+                <Button x:Name="ThemeButton"
+                        Text="🌓"
+                        FontSize="20"
+                        BackgroundColor="Transparent"
+                        HorizontalOptions="End"
+                        VerticalOptions="Center"
+                        Clicked="ThemeButton_OnClicked"/>
+            </Grid>
+
+            <!-- Заголовок "Выберите готовое меню" -->
+            <Label Text="Выберите готовое меню"
+                   FontSize="20"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   TextColor="{DynamicResource CardTextColor}" />
+
+            <!-- Карточки меню (адаптивно под телефон) -->
+            <Grid ColumnSpacing="15" RowSpacing="15">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <Frame x:Name="Card1" Grid.Row="0" Grid.Column="0" CornerRadius="16" Padding="12"
+                       BackgroundColor="{DynamicResource CardBackgroundColor}" HasShadow="True">
+                    <VerticalStackLayout Spacing="10" HorizontalOptions="Center">
+                        <Label Text="🍽️" FontSize="28" HorizontalOptions="Center"/>
+                        <Button Text="Утро чемпиона" FontSize="14" BackgroundColor="Transparent"
+                                TextColor="{DynamicResource CardTextColor}" Clicked="OnButtonClicked1"/>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <Frame x:Name="Card2" Grid.Row="0" Grid.Column="1" CornerRadius="16" Padding="12"
+                       BackgroundColor="{DynamicResource CardBackgroundColor}" HasShadow="True">
+                    <VerticalStackLayout Spacing="10" HorizontalOptions="Center">
+                        <Label Text="🥗" FontSize="28" HorizontalOptions="Center"/>
+                        <Button Text="Греча-фитнес" FontSize="14" BackgroundColor="Transparent"
+                                TextColor="{DynamicResource CardTextColor}" Clicked="OnButtonClicked2"/>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <Frame x:Name="Card3" Grid.Row="0" Grid.Column="2" CornerRadius="16" Padding="12"
+                       BackgroundColor="{DynamicResource CardBackgroundColor}" HasShadow="True">
+                    <VerticalStackLayout Spacing="10" HorizontalOptions="Center">
+                        <Label Text="☘️" FontSize="28" HorizontalOptions="Center"/>
+                        <Button Text="Творожный рассвет" FontSize="14" BackgroundColor="Transparent"
+                                TextColor="{DynamicResource CardTextColor}" Clicked="OnButtonClicked3"/>
+                    </VerticalStackLayout>
+                </Frame>
+            </Grid>
+
+            <!-- Заголовок "Профиль и статистика" -->
+            <Label Text="Профиль и статистика"
+                   FontSize="20"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   TextColor="{DynamicResource CardTextColor}"
+                   Margin="0,20,0,0"/>
+
+            <!-- Карточки Профиль/Статистика -->
+            <Grid ColumnSpacing="15">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <Frame x:Name="ProfileCard" Grid.Column="0" CornerRadius="16" Padding="20"
+                       BackgroundColor="{DynamicResource CardBackgroundColor}" HasShadow="True">
+                    <VerticalStackLayout Spacing="10" HorizontalOptions="Center">
+                        <Label Text="👤" FontSize="32" HorizontalOptions="Center"/>
+                        <Button Text="Профиль" FontSize="16" BackgroundColor="Transparent"
+                                TextColor="{DynamicResource CardTextColor}" Clicked="OnEditProfileClicked"/>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <Frame x:Name="StatsCard" Grid.Column="1" CornerRadius="16" Padding="20"
+                       BackgroundColor="{DynamicResource CardBackgroundColor}" HasShadow="True">
+                    <VerticalStackLayout Spacing="10" HorizontalOptions="Center">
+                        <Label Text="📊" FontSize="32" HorizontalOptions="Center"/>
+                        <Button Text="Статистика" FontSize="16" BackgroundColor="Transparent"
+                                TextColor="{DynamicResource CardTextColor}" Clicked="OnViewStatsClicked"/>
+                    </VerticalStackLayout>
+                </Frame>
+            </Grid>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

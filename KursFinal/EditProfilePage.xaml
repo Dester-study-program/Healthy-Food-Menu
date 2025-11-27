@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="KursFinal.EditProfilePage"
+             Title="EditProfilePage">
+    <VerticalStackLayout Spacing="10" Margin="10">
+        <Label Text="Имя пользователя:" FontSize="Medium" />
+        <Entry Placeholder="Введите ваше имя..." x:Name="usernameEntry" />
+
+        <Label Text="Возраст:" FontSize="Medium" />
+        <Entry Keyboard="Numeric" Placeholder="Ваш возраст..." x:Name="ageEntry" />
+
+        <Label Text="Рост (см):" FontSize="Medium" />
+        <Entry Keyboard="Numeric" Placeholder="Ваш рост..." x:Name="heightEntry" />
+
+        <Label Text="Вес (кг):" FontSize="Medium" />
+        <Entry Keyboard="Numeric" Placeholder="Ваш вес..." x:Name="weightEntry" />
+
+        <Button Text="Сохранить изменения" Clicked="OnSaveChangesClicked" />
+    </VerticalStackLayout>
+</ContentPage>

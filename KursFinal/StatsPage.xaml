@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="KursFinal.StatsPage"
+             BackgroundColor="#f2f2f2"
+             Title="Статистика">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="20" Padding="15">
+
+            <Label Text="Статистика питания и активности" 
+                   FontSize="24" 
+                   FontAttributes="Bold" 
+                   HorizontalOptions="Center"/>
+
+            <!-- Выбор меню -->
+            <Frame CornerRadius="15" HasShadow="True" BackgroundColor="White" Padding="10">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Выберите меню:" FontSize="Medium"/>
+                    <Picker x:Name="menuPicker" SelectedIndexChanged="OnMenuSelected"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Выбор активности -->
+            <Frame CornerRadius="15" HasShadow="True" BackgroundColor="White" Padding="10">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Уровень активности:" FontSize="Medium"/>
+                    <Picker x:Name="activityPicker" SelectedIndexChanged="OnActivitySelected">
+                        <Picker.ItemsSource>
+                            <x:Array Type="{x:Type x:String}">
+                                <x:String>Малоподвижный</x:String>
+                                <x:String>Лёгкая активность</x:String>
+                                <x:String>Умеренная активность</x:String>
+                                <x:String>Интенсивные тренировки</x:String>
+                            </x:Array>
+                        </Picker.ItemsSource>
+                    </Picker>
+
+                    <Label x:Name="activityDescriptionLabel" Text="Описание активности..."
+                           FontSize="14" TextColor="Gray" LineBreakMode="WordWrap"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Основная статистика -->
+            <Frame CornerRadius="20" HasShadow="True" BackgroundColor="White" Padding="15">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Ежедневные показатели" FontSize="18" FontAttributes="Bold" HorizontalOptions="Center"/>
+
+                    <Label x:Name="caloriesLabel" Text="Калории: -" FontSize="16"/>
+                    <Label x:Name="proteinLabel" Text="Белки: -" FontSize="16"/>
+                    <Label x:Name="fatLabel" Text="Жиры: -" FontSize="16"/>
+                    <Label x:Name="carbsLabel" Text="Углеводы: -" FontSize="16"/>
+                    <Label x:Name="weightChangeLabel" Text="Изменение веса: -" FontSize="16"/>
+                    <Label x:Name="waterLabel" Text="Вода: -" FontSize="16"/>
+                    <Label x:Name="activityLabel" Text="Ходьба: -" FontSize="16"/>
+                    <Label x:Name="bmiLabel" Text="BMI: -" FontSize="16"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <Button Text="Показать расчёт на 30 дней"
+                    BackgroundColor="#5C6BC0"
+                    TextColor="White"
+                    CornerRadius="15"
+                    HeightRequest="50"
+                    Clicked="OnCalculate30DaysClicked"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="KursFinal.Window.Champion"
+             Title="Champion План питания">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="18" Spacing="14">
+
+            <!-- Заголовок -->
+            <Frame x:Name="HeaderFrame" CornerRadius="18" Padding="16" HasShadow="True">
+                <Frame.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Color="#4CAF50" Offset="0.0" />
+                        <GradientStop Color="#81C784" Offset="1.0" />
+                    </LinearGradientBrush>
+                </Frame.Background>
+
+                <VerticalStackLayout Spacing="10" HorizontalOptions="Center">
+                    <Label x:Name="HeaderTitle"
+                           Text="30-дневный план питания"
+                           FontSize="22" FontAttributes="Bold"
+                           TextColor="White" HorizontalOptions="Center"/>
+                    <HorizontalStackLayout HorizontalOptions="Center" Spacing="10">
+                        <Frame x:Name="PlanetLeft" WidthRequest="20" HeightRequest="20"
+                               CornerRadius="10" BackgroundColor="#FFEB3B" HasShadow="True"/>
+                        <Label x:Name="HeaderSubtitle"
+                               Text="Баланс • Энергия • Здоровье"
+                               TextColor="#DDFFE0" FontSize="14" VerticalOptions="Center"/>
+                        <Frame x:Name="PlanetRight" WidthRequest="20" HeightRequest="20"
+                               CornerRadius="10" BackgroundColor="#FFEB3B" HasShadow="True"/>
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Контейнер дней -->
+            <VerticalStackLayout x:Name="MealPlanStack" Spacing="16"/>
+
+            <!-- Кнопка темы -->
+            <Grid HorizontalOptions="Center" Margin="0,20,0,20">
+                <Button x:Name="ThemeButton"
+                        Text="🌓"
+                        FontSize="32"
+                        BackgroundColor="Transparent"
+                        Clicked="ThemeButton_OnClicked"/>
+            </Grid>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
